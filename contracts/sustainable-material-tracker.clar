@@ -1,0 +1,10 @@
+;; Sustainable Material Tracker
+(define-constant CONTRACT-OWNER tx-sender)
+(define-data-var next-id uint u1)
+(define-map materials uint { name: (string-ascii 64), rate: uint, supplier: principal })
+(define-public (register (name (string-ascii 64)) (rate uint))
+  (let ((id (var-get next-id)))
+    (var-set next-id (+ id u1))
+    (map-set materials id { name: name, rate: rate, supplier: tx-sender })
+    (ok id)))
+(define-read-only (get-material (id uint)) (map-get? materials id))
