@@ -1,0 +1,10 @@
+;; Recycling Program Coordinator
+(define-constant CONTRACT-OWNER tx-sender)
+(define-data-var next-id uint u1)
+(define-map programs uint { name: (string-ascii 64), organizer: principal, rate: uint })
+(define-public (create-program (name (string-ascii 64)))
+  (let ((id (var-get next-id)))
+    (var-set next-id (+ id u1))
+    (map-set programs id { name: name, organizer: tx-sender, rate: u85 })
+    (ok id)))
+(define-read-only (get-program (id uint)) (map-get? programs id))
